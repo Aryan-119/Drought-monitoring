@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drought Monitoring Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+
+    <header class="dashboard-header">
+        <h1>💧 Drought Monitoring Using Rainfall Anomalies</h1>
+        <p>Analysis of Meteorological Drought Severity using Rainfall Data.</p>
+    </header>
+
+    <div class="dashboard-container">
+        <aside class="control-panel">
+            <h2>Drought Analysis Parameters</h2>
+            <form id="analysis-form">
+                
+                <label for="region-select">Select Region:</label>
+                <select id="region-select" name="region">
+                    <option value="prayagraj">Prayagraj</option>
+                    <option value="lucknow">Lucknow</option>
+                    </select>
+
+                <label for="index-type">Drought Index Type:</label>
+                <select id="index-type" name="index_type">
+                    <option value="spi" selected>SPI (Standardized Precipitation Index)</option>
+                </select>
+
+                <label for="timescale-select">Time-Scale (Months):</label>
+                <input type="range" id="timescale-select" name="timescale" min="1" max="12" value="3" oninput="document.getElementById('ts-value').innerText = this.value + ' months'">
+                <span id="ts-value">3 months</span>
+
+                <label for="date-range">Date Range:</label>
+                <input type="date" id="start-date" name="start_date">
+                <input type="date" id="end-date" name="end_date">
+
+                <button type="submit" class="submit-btn">Run Analysis</button>
+            </form>
+        </aside>
+
+        <main class="main-content">
+            
+            <div id="status-card" class="data-card current-status-card">
+                <h3>Current Drought Status</h3>
+                <p>Region: <span id="status-region">---</span></p>
+                <h2 id="current-severity-text">Run Analysis</h2> 
+                <p>SPI-<span id="current-timescale">3</span> Value: <span id="current-spi-value">N/A</span> (As of <span id="current-date">N/A</span>)</p>
+            </div>
+
+            <div id="drought-map" class="visualization-area data-card">
+                <h3>Drought Severity Map (Color-Coded)</h3>
+                <p>Visualization not implemented in this version.</p>
+                <div id="map-container" style="height: 400px;">Map will load here...</div>
+            </div>
+            
+            <div id="time-series-chart" class="visualization-area data-card">
+                <h3>SPI Time-Series Analysis</h3>
+                <p>Chart visualization not implemented in this version.</p>
+                <div id="chart-container" style="height: 350px;">Chart will load here...</div>
+            </div>
+
+            <div id="data-table" class="data-card">
+                <h3>Recent Data Records</h3>
+                <table>
+                    <thead>
+                        <tr><th>Date</th><th>Rainfall (mm)</th><th>Acc. Rain</th><th>SPI Value</th><th>Severity</th></tr>
+                    </thead>
+                    <tbody id="data-summary-body">
+                        </tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script> 
+</body>
+</html>
